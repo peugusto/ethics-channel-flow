@@ -1,25 +1,25 @@
-# Canal de Ética · fluxo da informação
+# Ethics Channel · information flow
 
-Como uma denúncia anônima vai da tela do denunciante até o comitê de ética. O conteúdo **não é guardado**: ele passa pela aplicação e segue direto por e-mail ao grupo responsável.
+How an anonymous report travels from the reporter's screen to the ethics committee. The content is **not stored**: it passes through the application and goes straight to the responsible group by email.
 
 ```mermaid
 flowchart LR
-    U["👤 Denunciante"] -->|"relato + anexos"| W["Página do canal"]
-    W --> API["API do canal<br/>valida e limpa anexos"]
+    U["👤 Reporter"] -->|"report + attachments"| W["Channel page"]
+    W --> API["Channel API<br/>validates and cleans attachments"]
 
     subgraph AWS["AWS"]
-        DB[("DynamoDB<br/>só protocolo e<br/>hash da senha")]
-        PS["Parameter Store<br/>quem recebe"]
-        SES["SES<br/>envio do e-mail"]
+        DB[("DynamoDB<br/>only protocol and<br/>password hash")]
+        PS["Parameter Store<br/>who receives"]
+        SES["SES<br/>sends the email"]
     end
 
-    API -->|"registro mínimo"| DB
-    API -->|"consulta destinatários"| PS
-    API -->|"denúncia completa"| SES
-    SES -->|"não envolve o comitê"| C["📥 Comitê de ética"]
-    SES -->|"envolve o comitê<br/>ou a diretoria"| A["📥 Grupo alternativo"]
-    API -.->|"protocolo e senha"| U
+    API -->|"minimal record"| DB
+    API -->|"looks up recipients"| PS
+    API -->|"full report"| SES
+    SES -->|"does not involve the committee"| C["📥 Ethics committee"]
+    SES -->|"involves the committee<br/>or the board"| A["📥 Alternate group"]
+    API -.->|"protocol and password"| U
 ```
 
-- O relato e os anexos existem só **em memória** durante o envio; depois disso, a única cópia é a do e-mail.
-- Com o protocolo e a senha, o denunciante pode voltar e enviar complementos, que seguem para o mesmo grupo.
+- The report and attachments exist only **in memory** while being sent; after that, the only copy is the email.
+- With the protocol and password, the reporter can come back and send follow-ups, which go to the same group.
